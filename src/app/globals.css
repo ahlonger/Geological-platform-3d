@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --header-bg-top: #263448;
+  --header-bg-bottom: #1d283a;
+  --header-border: #17202e;
+  --accent-blue: #1e73e8;
+  --accent-blue-hover: #1562cc;
+  --surface-bg: #eef2f7;
+  --panel-bg: #ffffff;
+  --panel-border: #d8e0ea;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* Custom slim scrollbars for sidebars */
+.geo-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.geo-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.geo-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+.geo-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Sleek blue range slider matching 3D sidebar */
+input[type="range"].geo-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].geo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].geo-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].geo-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+}
+
+/* Leaflet map custom label & marker styles matching reference */
+.leaflet-container {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif !important;
+  background: #e5ecf4 !important;
+}
+
+.geo-bh-marker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-6px, -6px);
+}
+
+.geo-bh-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #1d64e8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.45);
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.geo-bh-marker.is-selected .geo-bh-dot {
+  width: 13px;
+  height: 13px;
+  background: #1a56db;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35), 0 2px 5px rgba(15, 23, 42, 0.45);
+}
+
+.geo-bh-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e293b;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
+  transform: translateY(-6px);
+}
+
+.geo-bh-marker.is-selected .geo-bh-label {
+  background: #1d64e8;
+  color: #ffffff;
+  border-color: #1551c2;
+  box-shadow: 0 2px 6px rgba(29, 100, 232, 0.45);
+}
+
+.geo-pile-marker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-6px, -7px);
+}
+
+.geo-pile-label {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1e293b;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
+  transform: translateY(-4px);
+}
+
+.geo-pile-marker.is-selected .geo-pile-label {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.geo-section-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #111827;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.leaflet-control-scale-line {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: #334155 !important;
+  color: #1e293b !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  padding: 1px 6px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.88) !important;
+  font-size: 10.5px !important;
+  color: #334155 !important;
+  padding: 2px 6px !important;
+  border-top-left-radius: 4px;
+}

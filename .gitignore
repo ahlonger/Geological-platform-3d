@@ -1,0 +1,24 @@
+# Dependencies (re-installed via `npm install`)
+/node_modules
+
+# Next.js build & static export outputs (re-generated via `npm run build`)
+/.next/
+/out/
+/build
+
+# Debug & logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local environment secrets
+.env*.local
+
+# TypeScript build cache
+*.tsbuildinfo
+next-env.d.ts
+
+# OS files
+.DS_Store
+Thumbs.db
